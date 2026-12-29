@@ -5,4 +5,10 @@ module ratmaze {
     opens lab.controllers to javafx.fxml;
     opens lab to javafx.fxml;
     exports lab;
+    exports lab.entities;
+    opens lab.entities to javafx.fxml;
+    exports lab.config;
+    opens lab.config to javafx.fxml;
+    exports lab.level;
+    opens lab.level to javafx.fxml;
 }

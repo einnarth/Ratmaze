@@ -1,9 +1,14 @@
-package lab;
+package lab.level;
 
 import javafx.geometry.Point2D;
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.paint.Color;
-import javafx.scene.text.Font;
+import lab.ScoreListener;
+import lab.entities.Cheese;
+import lab.entities.GameEntity;
+import lab.entities.Rat;
+import lab.entities.Wall;
+
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;

@@ -3,8 +3,7 @@ package lab;
 import javafx.animation.AnimationTimer;
 import javafx.scene.canvas.Canvas;
 import javafx.scene.canvas.GraphicsContext;
-import javafx.scene.paint.Color;
-import javafx.scene.text.Font;
+import lab.level.Level;
 
 public class DrawingThread extends AnimationTimer {
 

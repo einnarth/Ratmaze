@@ -4,7 +4,7 @@ import javafx.fxml.FXML;
 import javafx.scene.canvas.Canvas;
 import javafx.scene.control.Label;
 import lab.DrawingThread;
-import lab.Level;
+import lab.level.Level;
 
 public class GameController {
 

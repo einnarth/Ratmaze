@@ -1,4 +1,4 @@
-package lab;
+package lab.entities;
 
 
 import javafx.geometry.Point2D;
