@@ -9,7 +9,7 @@ public class Cheese extends ImageEntity {
     private static final Random RANDOM = new Random();
 
     public Cheese(Point2D position) {
-        super(position, "cheese.png");
+        super(position, "/lab/cheese.png");
     }
 
     @Override

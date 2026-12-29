@@ -1,7 +1,7 @@
 package lab.config;
 
 public class GameConfig {
-    private String levelFile = "levels/level1.txt";
+    private String levelFile = "levels/level2.txt";
     private double ratSpeed = 160.0;
     private double catSpeed = 95.0;
     private int lives = 3;

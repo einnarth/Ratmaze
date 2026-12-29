@@ -10,7 +10,7 @@ public class Rat extends ImageEntity {
     private static final Random RANDOM = new Random();
 
     public Rat(Point2D position, Point2D speed) {
-        super(position, "rat.png");
+        super(position, "/lab/rat.png");
         this.speed = speed;
     }
 
