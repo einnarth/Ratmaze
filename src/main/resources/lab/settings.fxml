@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<StackPane prefHeight="400.0" prefWidth="800.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="lab.controllers.SettingsController">
+    <children>
+        <ImageView fitHeight="400.0" fitWidth="800.0" pickOnBounds="true" preserveRatio="false">
+            <image>
+                <Image url="@Backgroud.png" />
+            </image>
+        </ImageView>
+        <VBox alignment="TOP_CENTER" spacing="16.0">
+            <children>
+                <Label text="Settings">
+                    <font>
+                        <Font name="Visitor TT1 BRK" size="40.0" />
+                    </font>
+                </Label>
+
+                <HBox alignment="CENTER" spacing="12.0">
+                    <children>
+                        <Button mnemonicParsing="false" onAction="#onEasyClick" prefHeight="28.0" prefWidth="100.0" styleClass="menu-btn" stylesheets="@application.css" text="Easy" />
+                        <Button mnemonicParsing="false" onAction="#onNormalClick" prefHeight="28.0" prefWidth="100.0" styleClass="menu-btn" stylesheets="@application.css" text="Normal" />
+                        <Button mnemonicParsing="false" onAction="#onHardClick" prefHeight="28.0" prefWidth="100.0" styleClass="menu-btn" stylesheets="@application.css" text="Hard" />
+                    </children>
+                </HBox>
+
+                <GridPane hgap="12.0" maxWidth="420.0" vgap="10.0">
+                    <columnConstraints>
+                        <ColumnConstraints hgrow="SOMETIMES" prefWidth="150.0" />
+                        <ColumnConstraints hgrow="SOMETIMES" prefWidth="250.0" />
+                    </columnConstraints>
+                    <rowConstraints>
+                        <RowConstraints minHeight="30.0" prefHeight="30.0" />
+                        <RowConstraints minHeight="30.0" prefHeight="30.0" />
+                        <RowConstraints minHeight="30.0" prefHeight="30.0" />
+                        <RowConstraints minHeight="30.0" prefHeight="30.0" />
+                    </rowConstraints>
+                    <children>
+                        <Label text="Level:" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+                        <ComboBox fx:id="levelComboBox" prefWidth="250.0" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+
+                        <Label text="Rat speed:" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+                        <TextField fx:id="ratSpeedField" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+
+                        <Label text="Cat speed:" GridPane.columnIndex="0" GridPane.rowIndex="2" />
+                        <TextField fx:id="catSpeedField" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+
+                        <Label text="Lives:" GridPane.columnIndex="0" GridPane.rowIndex="3" />
+                        <TextField fx:id="livesField" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+                    </children>
+                </GridPane>
+
+                <Label fx:id="statusLabel" text="" />
+
+                <HBox alignment="CENTER" spacing="20.0">
+                    <children>
+                        <Button mnemonicParsing="false" onAction="#onSaveClick" prefHeight="30.0" prefWidth="140.0" styleClass="menu-btn" stylesheets="@application.css" text="Save" />
+                        <Button mnemonicParsing="false" onAction="#onBackClick" prefHeight="30.0" prefWidth="140.0" styleClass="menu-btn" stylesheets="@application.css" text="Back" />
+                    </children>
+                </HBox>
+            </children>
+            <padding>
+                <Insets top="20.0" />
+            </padding>
+        </VBox>
+    </children>
+</StackPane>

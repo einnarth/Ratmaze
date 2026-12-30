@@ -11,28 +11,38 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class LevelMapData {
+    private static final double TILE_SIZE = 32.0;
+
     private final List<Point2D> wallPositions = new ArrayList<>();
     private final List<Point2D> freePositions = new ArrayList<>();
     private final List<Point2D> cheeseSpawnPoints = new ArrayList<>();
     private final List<Point2D> trapPositions = new ArrayList<>();
     private final List<Point2D> catPositions = new ArrayList<>();
     private int cheeseCount = 3;
-    private Point2D playerStart = new Point2D(40, 40);
+    private int cols = 1;
+    private int rows = 1;
+    private Point2D playerStart = new Point2D(32, 32);
 
-    public static LevelMapData loadFromFile(String filePath, double tileSize) throws IOException {
+    public static LevelMapData loadFromFile(String filePath) throws IOException {
         Path path = Path.of(filePath);
         if (!Files.exists(path)) {
             throw new IOException("Level file not found: " + path.toAbsolutePath());
         }
 
         LevelMapData data = new LevelMapData();
+        int maxCols = 0;
+        int row = 0;
+
         try (BufferedReader reader = new BufferedReader(new FileReader(path.toFile()))) {
             String line;
-            int row = 0;
             while ((line = reader.readLine()) != null) {
+                if (line.length() > maxCols) {
+                    maxCols = line.length();
+                }
+
                 for (int col = 0; col < line.length(); col++) {
                     char ch = line.charAt(col);
-                    Point2D pos = new Point2D(col * tileSize, row * tileSize);
+                    Point2D pos = new Point2D(col * TILE_SIZE, row * TILE_SIZE);
 
                     switch (ch) {
                         case '#' -> data.wallPositions.add(pos);
@@ -62,7 +72,18 @@ public class LevelMapData {
                 row++;
             }
         }
+
+        data.cols = Math.max(1, maxCols);
+        data.rows = Math.max(1, row);
         return data;
+    }
+
+    public double getMapWidth() {
+        return cols * TILE_SIZE;
+    }
+
+    public double getMapHeight() {
+        return rows * TILE_SIZE;
     }
 
     public List<Point2D> getWallPositions() {

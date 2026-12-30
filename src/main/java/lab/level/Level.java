@@ -1,5 +1,6 @@
 package lab.level;
 
+import javafx.application.Platform;
 import javafx.geometry.Point2D;
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.input.KeyCode;
@@ -8,6 +9,7 @@ import lab.App;
 import lab.ScoreListener;
 import lab.config.ConfigRepository;
 import lab.config.GameConfig;
+import lab.controllers.GameController;
 import lab.entities.Cat;
 import lab.entities.Cheese;
 import lab.entities.GameEntity;
@@ -39,6 +41,7 @@ public class Level {
     private int score = 0;
     private int lives;
     private double hurtCooldown = 0.0;
+    private boolean gameOverTriggered = false;
 
     private ScoreListener scoreListener;
     private final Comparator<GameEntity> comparator;
@@ -51,7 +54,7 @@ public class Level {
 
         LevelMapData loadedMap;
         try {
-            loadedMap = LevelMapData.loadFromFile(config.getLevelFile(), TILE_SIZE);
+            loadedMap = LevelMapData.loadFromFile(config.getLevelFile());
         } catch (IOException e) {
             System.err.println("Nepodarilo sa načítať level súbor, používam záložný: " + e.getMessage());
             loadedMap = new LevelMapData();
@@ -78,7 +81,7 @@ public class Level {
         }
 
         for (Point2D catPos : mapData.getCatPositions()) {
-            Cat cat = new Cat(catPos, config.getCatSpeed());
+            Cat cat = new Cat(catPos, config.getCatSpeed(), TILE_SIZE);
             cats.add(cat);
             entities.add(cat);
         }
@@ -96,11 +99,18 @@ public class Level {
         }
 
         entities.sort(comparator);
+    }
 
-        System.out.println("Walls: " + walls.size()
-            + ", Traps: " + mapData.getTrapPositions().size()
-            + ", Cats: " + cats.size());
-        System.out.println("Player start: " + playerStart + ", box: " + player.getBoundingBox());
+    public double getComputedCanvasWidth() {
+        return mapData.getMapWidth();
+    }
+
+    public double getComputedCanvasHeight() {
+        return mapData.getMapHeight();
+    }
+
+    public double getTileSize() {
+        return TILE_SIZE;
     }
 
     private int getLayer(GameEntity entity) {
@@ -145,7 +155,7 @@ public class Level {
 
     public void draw(GraphicsContext gc) {
         gc.setFill(Color.LIGHTGREEN);
-        gc.fillRect(0, 0, width, height);
+        gc.fillRect(0, 0, gc.getCanvas().getWidth(), gc.getCanvas().getHeight());
 
         for (GameEntity entity : entities) {
             entity.draw(gc);
@@ -153,11 +163,7 @@ public class Level {
     }
 
     public void simulate(double delay) {
-        if (!App.activeKeys.isEmpty()) {
-            System.out.println("Active keys: " + App.activeKeys);
-        }
-
-        if (lives <= 0) {
+        if (lives <= 0 || gameOverTriggered) {
             return;
         }
 
@@ -167,7 +173,6 @@ public class Level {
 
         double speed = config.getRatSpeed() * delay;
 
-        // 1. Najprv posun a kolízia po osi Y (W / S)
         double dy = 0;
         if (App.activeKeys.contains(KeyCode.W)) {
             dy -= speed;
@@ -179,12 +184,10 @@ public class Level {
             player.savePosition();
             player.moveY(dy);
             if (hitsAnyWall()) {
-                System.out.println("Blokuje os Y pri posune dy=" + dy + ", box=" + player.getBoundingBox());
                 player.collision();
             }
         }
 
-        // 2. Potom posun a kolízia po osi X (A / D)
         double dx = 0;
         if (App.activeKeys.contains(KeyCode.A)) {
             dx -= speed;
@@ -201,7 +204,7 @@ public class Level {
         }
 
         for (Cat cat : cats) {
-            cat.moveTowards(player.getPosition(), delay, walls);
+            cat.moveTowards(player.getPosition(), delay, walls, getComputedCanvasWidth(), getComputedCanvasHeight());
         }
 
         for (GameEntity entity : entities) {
@@ -224,18 +227,40 @@ public class Level {
                     if (scoreListener != null) {
                         scoreListener.onScoreChange(score);
                     }
-                } else if ((entity instanceof Trap || entity instanceof Cat) && hurtCooldown <= 0) {
-                    lives--;
-                    hurtCooldown = 1.2;
-                    player.setPosition(playerStart);
-                    if (lives <= 0) {
-                        System.out.println("Game Over! Score: " + score);
+                } else if (entity instanceof Trap trap && !trap.isTriggered() && hurtCooldown <= 0) {
+                    trap.trigger();
+                    loseLife();
+                    if (gameOverTriggered) {
+                        return;
+                    }
+                } else if (entity instanceof Cat && hurtCooldown <= 0) {
+                    loseLife();
+                    if (gameOverTriggered) {
+                        return;
                     }
                 }
             }
         }
 
         entities.sort(comparator);
+    }
+
+    private void loseLife() {
+        lives--;
+        hurtCooldown = 1.2;
+        player.setPosition(playerStart);
+        for (Cat cat : cats) {
+            cat.resetToSpawn();
+        }
+        GameController.updateLives(lives, getMaxLives());
+
+        if (lives <= 0 && !gameOverTriggered) {
+            gameOverTriggered = true;
+            Platform.runLater(() -> {
+                App.activeKeys.clear();
+                App.showGameOver(score);
+            });
+        }
     }
 
     private boolean hitsAnyWall() {
@@ -249,6 +274,10 @@ public class Level {
 
     public int getLives() {
         return lives;
+    }
+
+    public int getMaxLives() {
+        return config.getLives();
     }
 
     public int getScore() {

@@ -24,6 +24,7 @@ public class Rat extends ImageEntity {
             this.position = oldPosition;
         }
     }
+
     public void moveX(double dx) {
         this.position = this.position.add(dx, 0);
     }
@@ -36,5 +37,3 @@ public class Rat extends ImageEntity {
         this.oldPosition = this.position;
     }
 }
-
-

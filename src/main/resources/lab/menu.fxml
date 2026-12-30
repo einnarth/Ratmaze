@@ -17,7 +17,7 @@
                 <Image url="@Backgroud.png" />
             </image>
         </ImageView>
-        <VBox fx:id="menuContainer" alignment="TOP_CENTER" spacing="30.0">
+        <VBox fx:id="menuContainer" alignment="TOP_CENTER" spacing="24.0">
             <children>
                 <Label fx:id="titleLabel" alignment="CENTER" contentDisplay="TOP" text="Ratmaze" textAlignment="CENTER">
                     <font>
@@ -25,13 +25,15 @@
                     </font>
                 </Label>
                 <Button fx:id="startButton" mnemonicParsing="false" onAction="#onStartClick" prefHeight="30.0" prefWidth="150.0" styleClass="menu-btn" stylesheets="@application.css" text="Start Game" textAlignment="CENTER" />
+                <Button fx:id="settingsButton" mnemonicParsing="false" onAction="#onSettingsClick" prefHeight="30.0" prefWidth="150.0" styleClass="menu-btn" stylesheets="@application.css" text="Settings" textAlignment="CENTER" />
+                <Button fx:id="highscoreButton" mnemonicParsing="false" onAction="#onHighscoresClick" prefHeight="30.0" prefWidth="150.0" styleClass="menu-btn" stylesheets="@application.css" text="Highscores" textAlignment="CENTER" />
                 <Button fx:id="exitButton" mnemonicParsing="false" onAction="#onExitClick" prefHeight="30.0" prefWidth="150.0" styleClass="menu-btn" stylesheets="@application.css" text="End Game" textAlignment="CENTER" />
             </children>
             <cursor>
                 <Cursor fx:constant="DEFAULT" />
             </cursor>
             <padding>
-                <Insets top="30.0" />
+                <Insets top="25.0" />
             </padding>
         </VBox>
     </children>
