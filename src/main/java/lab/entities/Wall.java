@@ -17,7 +17,7 @@ public class Wall extends BaseEntity {
 
     @Override
     public void draw(GraphicsContext gc) {
-        gc.setFill(Color.DARKRED);
+        gc.setFill(Color.web("#524236"));
         gc.fillRect(position.getX(), position.getY(), width, height);
     }
 

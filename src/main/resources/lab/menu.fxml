@@ -10,7 +10,7 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<StackPane prefHeight="400.0" prefWidth="800.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="lab.controllers.MenuController">
+<StackPane prefHeight="400.0" prefWidth="800.0" stylesheets="@application.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="lab.controllers.MenuController">
     <children>
         <ImageView fitHeight="400.0" fitWidth="800.0" pickOnBounds="true" preserveRatio="false">
             <image>
@@ -19,15 +19,15 @@
         </ImageView>
         <VBox fx:id="menuContainer" alignment="TOP_CENTER" spacing="24.0">
             <children>
-                <Label fx:id="titleLabel" alignment="CENTER" contentDisplay="TOP" text="Ratmaze" textAlignment="CENTER">
+                <Label fx:id="titleLabel" alignment="CENTER" contentDisplay="TOP" styleClass="menu-title" text="Ratmaze" textAlignment="CENTER">
                     <font>
                         <Font name="Visitor TT1 BRK" size="48.0" />
                     </font>
                 </Label>
-                <Button fx:id="startButton" mnemonicParsing="false" onAction="#onStartClick" prefHeight="30.0" prefWidth="150.0" styleClass="menu-btn" stylesheets="@application.css" text="Start Game" textAlignment="CENTER" />
-                <Button fx:id="settingsButton" mnemonicParsing="false" onAction="#onSettingsClick" prefHeight="30.0" prefWidth="150.0" styleClass="menu-btn" stylesheets="@application.css" text="Settings" textAlignment="CENTER" />
-                <Button fx:id="highscoreButton" mnemonicParsing="false" onAction="#onHighscoresClick" prefHeight="30.0" prefWidth="150.0" styleClass="menu-btn" stylesheets="@application.css" text="Highscores" textAlignment="CENTER" />
-                <Button fx:id="exitButton" mnemonicParsing="false" onAction="#onExitClick" prefHeight="30.0" prefWidth="150.0" styleClass="menu-btn" stylesheets="@application.css" text="End Game" textAlignment="CENTER" />
+                <Button fx:id="startButton" mnemonicParsing="false" onAction="#onStartClick" prefHeight="30.0" prefWidth="150.0" styleClass="menu-btn" text="Start Game" textAlignment="CENTER" />
+                <Button fx:id="settingsButton" mnemonicParsing="false" onAction="#onSettingsClick" prefHeight="30.0" prefWidth="150.0" styleClass="menu-btn" text="Settings" textAlignment="CENTER" />
+                <Button fx:id="highscoreButton" mnemonicParsing="false" onAction="#onHighscoresClick" prefHeight="30.0" prefWidth="150.0" styleClass="menu-btn" text="Highscores" textAlignment="CENTER" />
+                <Button fx:id="exitButton" mnemonicParsing="false" onAction="#onExitClick" prefHeight="30.0" prefWidth="150.0" styleClass="menu-btn" text="End Game" textAlignment="CENTER" />
             </children>
             <cursor>
                 <Cursor fx:constant="DEFAULT" />

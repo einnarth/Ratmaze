@@ -7,6 +7,7 @@ import javafx.scene.input.KeyCode;
 import javafx.scene.paint.Color;
 import lab.App;
 import lab.ScoreListener;
+import lab.audio.SoundManager;
 import lab.config.ConfigRepository;
 import lab.config.GameConfig;
 import lab.controllers.GameController;
@@ -154,7 +155,7 @@ public class Level {
     }
 
     public void draw(GraphicsContext gc) {
-        gc.setFill(Color.LIGHTGREEN);
+        gc.setFill(Color.web("#2c231d"));
         gc.fillRect(0, 0, gc.getCanvas().getWidth(), gc.getCanvas().getHeight());
 
         for (GameEntity entity : entities) {
@@ -223,6 +224,7 @@ public class Level {
                     } else {
                         cheese.collision();
                     }
+                    SoundManager.playEffect("collect");
                     score++;
                     if (scoreListener != null) {
                         scoreListener.onScoreChange(score);
@@ -256,10 +258,14 @@ public class Level {
 
         if (lives <= 0 && !gameOverTriggered) {
             gameOverTriggered = true;
+            SoundManager.playEffect("gameOver");
+            SoundManager.stopMusic();
             Platform.runLater(() -> {
                 App.activeKeys.clear();
                 App.showGameOver(score);
             });
+        } else {
+            SoundManager.playEffect("death");
         }
     }
 

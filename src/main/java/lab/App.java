@@ -8,6 +8,7 @@ import javafx.scene.Scene;
 import javafx.scene.input.KeyCode;
 import javafx.stage.Stage;
 import javafx.stage.WindowEvent;
+import lab.audio.SoundManager;
 import lab.controllers.GameController;
 import lab.controllers.GameOverController;
 
@@ -45,7 +46,9 @@ public class App extends Application {
         try {
             mainStage = primaryStage;
             mainStage.setResizable(false);
+            SoundManager.init();
             showMenu();
+            SoundManager.playMusic();
             mainStage.show();
             mainStage.setOnCloseRequest(this::exitProgram);
         } catch (Exception e) {
@@ -73,6 +76,7 @@ public class App extends Application {
             FXMLLoader loader = new FXMLLoader(App.class.getResource("menu.fxml"));
             Parent root = loader.load();
             applyScene(root, MENU_WIDTH, MENU_HEIGHT, "Ratmaze - Menu", false);
+            SoundManager.playMusic();
         } catch (Exception e) {
             e.printStackTrace();
         }
@@ -84,6 +88,7 @@ public class App extends Application {
             FXMLLoader loader = new FXMLLoader(App.class.getResource("game.fxml"));
             Parent root = loader.load();
             applyScene(root, GAME_WIDTH, GAME_HEIGHT, "Ratmaze", true);
+            SoundManager.playMusic();
         } catch (Exception e) {
             e.printStackTrace();
         }

@@ -7,27 +7,18 @@
 <?import javafx.scene.layout.BorderPane?>
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.Region?>
-<?import javafx.scene.text.Font?>
 
-<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="620.0" prefWidth="1024.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="lab.controllers.GameController">
+<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="620.0" prefWidth="1024.0" styleClass="screen-bg" stylesheets="@application.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="lab.controllers.GameController">
     <top>
-        <HBox alignment="CENTER_LEFT" maxHeight="44.0" minHeight="44.0" prefHeight="44.0" spacing="24.0" style="-fx-background-color: #222222;" BorderPane.alignment="CENTER">
+        <HBox alignment="CENTER_LEFT" maxHeight="44.0" minHeight="44.0" prefHeight="44.0" spacing="24.0" styleClass="top-bar" BorderPane.alignment="CENTER">
             <padding>
                 <Insets bottom="0.0" left="16.0" right="16.0" top="0.0" />
             </padding>
             <children>
-                <Label fx:id="livesLabel" text="Lives: 0 out of 0" textFill="WHITE">
-                    <font>
-                        <Font name="Arial Bold" size="15.0" />
-                    </font>
-                </Label>
-                <Label fx:id="scoreLabel" text="Score: 0" textFill="WHITE">
-                    <font>
-                        <Font name="Arial Bold" size="15.0" />
-                    </font>
-                </Label>
+                <Label fx:id="livesLabel" styleClass="hud-label" text="Lives: 0 out of 0" />
+                <Label fx:id="scoreLabel" styleClass="hud-label" text="Score: 0" />
                 <Region HBox.hgrow="ALWAYS" />
-                <Button fx:id="exitButton" mnemonicParsing="false" onAction="#onExitClick" styleClass="menu-btn" stylesheets="@application.css" text="Exit" />
+                <Button fx:id="exitButton" mnemonicParsing="false" onAction="#onExitClick" styleClass="secondary-btn" text="Exit" />
             </children>
         </HBox>
     </top>
