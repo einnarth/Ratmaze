@@ -41,6 +41,7 @@ public class HighscoreController {
         this.app = app;
     }
 
+    // Nastavenie tabuľky výsledkov
     @FXML
     public void initialize() {
         columnNickName.setCellValueFactory(cell -> new SimpleStringProperty(cell.getValue().getNickName()));
@@ -69,6 +70,7 @@ public class HighscoreController {
         }
     }
 
+    // Vymazanie vybraného výsledku
     @FXML
     private void onDeleteSelectedClick() {
         Score selected = scoreTable.getSelectionModel().getSelectedItem();

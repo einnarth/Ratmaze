@@ -23,6 +23,7 @@ public class LevelMapData {
     private int rows = 1;
     private Point2D playerStart = new Point2D(32, 32);
 
+    // Načítanie mapy zo súboru
     public void loadFromFile(String filePath) throws IOException {
         Path path = Path.of(filePath);
         if (!Files.exists(path)) {

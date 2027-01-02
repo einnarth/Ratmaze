@@ -28,6 +28,7 @@ public class GameController {
     private DrawingThread timer;
     private Level level;
 
+    // Spustenie hernej obrazovky
     public void setApp(App app) {
         this.app = app;
         if (canvas != null) {

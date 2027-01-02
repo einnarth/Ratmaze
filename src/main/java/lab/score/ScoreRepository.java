@@ -11,6 +11,7 @@ import java.util.List;
 public class ScoreRepository {
     private static final String FILE_NAME = "high-score.csv";
 
+    // Ukladanie skóre do CSV
     public void save(List<Score> scores) throws ScoreException {
         try (BufferedWriter writer = new BufferedWriter(new FileWriter(FILE_NAME))) {
             for (Score score : scores) {
@@ -22,6 +23,7 @@ public class ScoreRepository {
         }
     }
 
+    // Načítanie skóre z CSV
     public List<Score> load() throws ScoreException {
         List<Score> result = new ArrayList<>();
         try (BufferedReader reader = new BufferedReader(new FileReader(FILE_NAME))) {

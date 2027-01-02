@@ -34,6 +34,7 @@ public class SettingsController {
         this.app = app;
     }
 
+    // Načítanie nastavení do formulára
     @FXML
     void initialize() {
         levelComboBox.getItems().setAll(
@@ -76,6 +77,7 @@ public class SettingsController {
         statusLabel.setText("Preset: Hard");
     }
 
+    // Uloženie nastavení
     @FXML
     void onSaveClick(ActionEvent event) {
         try {
@@ -85,7 +87,7 @@ public class SettingsController {
             int lives = Integer.parseInt(livesField.getText().trim());
 
             if (levelFile == null || levelFile.isBlank() || ratSpeed <= 0 || catSpeed <= 0 || lives <= 0) {
-                statusLabel.setText("Zadaj kladné hodnoty a vyber level.");
+                statusLabel.setText("Please enter positive values and select a level.");
                 return;
             }
 
@@ -93,9 +95,9 @@ public class SettingsController {
             new ConfigRepository().save(updated);
             statusLabel.setText("Saved to game.cfg");
         } catch (NumberFormatException e) {
-            statusLabel.setText("Neplatné číslo v poli.");
+            statusLabel.setText("Invalid number in a field.");
         } catch (IOException e) {
-            statusLabel.setText("Chyba pri ukladaní: " + e.getMessage());
+            statusLabel.setText("Error while saving: " + e.getMessage());
         }
     }
 

@@ -61,6 +61,7 @@ public class App extends Application {
         }
     }
 
+    // Nastavenie scény
     private void applyScene(Parent root, double width, double height, String title, boolean enableGameKeys) {
         Scene scene = new Scene(root, width, height);
         applyStylesheet(scene);

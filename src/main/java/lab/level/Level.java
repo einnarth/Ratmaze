@@ -51,6 +51,7 @@ public class Level {
     private ScoreListener scoreListener;
     private final Comparator<GameEntity> comparator;
 
+    // Vytvorenie levelu
     public Level(double width, double height, App app, GameController gameController) {
         this.app = app;
         this.gameController = gameController;
@@ -63,7 +64,7 @@ public class Level {
         try {
             loadedMap.loadFromFile(config.getLevelFile());
         } catch (IOException e) {
-            System.err.println("Nepodarilo sa načítať level súbor, používam záložný: " + e.getMessage());
+            System.err.println("Failed to load level file, using fallback: " + e.getMessage());
         }
         this.mapData = loadedMap;
 
@@ -132,6 +133,7 @@ public class Level {
         return 1;
     }
 
+    // Výber miesta pre syr
     private Point2D pickFreeCheeseSpawnPoint() {
         List<Point2D> candidates = !mapData.getCheeseSpawnPoints().isEmpty()
             ? mapData.getCheeseSpawnPoints()
@@ -168,6 +170,7 @@ public class Level {
         }
     }
 
+    // Herný cyklus a kolízie
     public void simulate(double delay) {
         if (lives <= 0 || gameOverTriggered) {
             return;
@@ -261,6 +264,7 @@ public class Level {
         entities.sort(comparator);
     }
 
+    // Strata života
     private void loseLife() {
         lives--;
         hurtCooldown = 1.2;
@@ -277,6 +281,7 @@ public class Level {
         }
     }
 
+    // Koniec hry
     private void endGame() {
         gameOverTriggered = true;
         app.getSoundManager().playEffect("gameOver");

@@ -46,6 +46,7 @@ public class SoundManager {
         }
     }
 
+    // Prehrávanie hudby v slučke
     public void playMusic() {
         if (musicClip == null) {
             musicClip = loadClip("/lab/music.wav");
@@ -114,6 +115,7 @@ public class SoundManager {
         }
     }
 
+    // Prevod hlasitosti do decibelov
     private void applyClipVolume(Clip clip, float linearVolume) {
         if (clip == null || !clip.isControlSupported(FloatControl.Type.MASTER_GAIN)) {
             return;
@@ -136,10 +138,11 @@ public class SoundManager {
         return Math.max(0.0f, Math.min(1.0f, value));
     }
 
+    // Načítanie zvukového súboru
     private Clip loadClip(String resourcePath) {
         URL url = SoundManager.class.getResource(resourcePath);
         if (url == null) {
-            System.err.println("Zvuk sa nenašiel: " + resourcePath);
+            System.err.println("Sound file not found: " + resourcePath);
             return null;
         }
         try (AudioInputStream audioInputStream = AudioSystem.getAudioInputStream(url)) {
@@ -147,7 +150,7 @@ public class SoundManager {
             clip.open(audioInputStream);
             return clip;
         } catch (Exception e) {
-            System.err.println("Nepodarilo sa načítať zvuk " + resourcePath + ": " + e.getMessage());
+            System.err.println("Failed to load sound " + resourcePath + ": " + e.getMessage());
             return null;
         }
     }

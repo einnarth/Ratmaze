@@ -40,6 +40,7 @@ public class GameOverController {
         }
     }
 
+    // Ukladanie výsledku
     @FXML
     private void onSaveClick() {
         String nick = nickNameField.getText();

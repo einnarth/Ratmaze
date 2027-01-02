@@ -42,6 +42,7 @@ public class Cat extends ImageEntity {
         this.oldPosition = this.position;
     }
 
+    // Pohyb mačky k hráčovi
     public void moveTowards(Point2D target, double delta, List<Wall> walls, double mapWidth, double mapHeight) {
         savePosition();
         pathTimer -= delta;
@@ -82,6 +83,7 @@ public class Cat extends ImageEntity {
         }
     }
 
+    // Hľadanie cesty k hráčovi
     private Point2D findNextWaypoint(Point2D target, List<Wall> walls, double mapWidth, double mapHeight) {
         int cols = Math.max(1, (int) Math.ceil(mapWidth / tileSize));
         int rows = Math.max(1, (int) Math.ceil(mapHeight / tileSize));

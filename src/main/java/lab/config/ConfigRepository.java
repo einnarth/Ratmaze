@@ -24,6 +24,7 @@ public class ConfigRepository {
         }
     }
 
+    // Načítanie herného nastavenia
     public GameConfig loadOrDefault() {
         GameConfig config = new GameConfig();
         if (!Files.exists(CONFIG_PATH)) {
