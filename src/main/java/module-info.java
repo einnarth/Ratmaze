@@ -12,4 +12,5 @@ module ratmaze {
     opens lab.config to javafx.fxml;
     exports lab.level;
     opens lab.level to javafx.fxml;
-}
+    exports lab.audio;
+    exports lab.controllers;}
