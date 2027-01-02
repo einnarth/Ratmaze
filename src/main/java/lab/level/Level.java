@@ -7,7 +7,6 @@ import javafx.scene.input.KeyCode;
 import javafx.scene.paint.Color;
 import lab.App;
 import lab.ScoreListener;
-import lab.audio.SoundManager;
 import lab.config.ConfigRepository;
 import lab.config.GameConfig;
 import lab.controllers.GameController;
@@ -26,6 +25,8 @@ import java.util.Random;
 
 public class Level {
     private static final double TILE_SIZE = 32.0;
+    private static final double TIME_LIMIT = 300.0;
+    private static final double CHEESE_BONUS = 3.0;
     private static final Random RANDOM = new Random();
 
     private final double width;
@@ -40,25 +41,29 @@ public class Level {
     private final Point2D playerStart;
 
     private int score = 0;
+    private double timeLeft = TIME_LIMIT;
     private int lives;
     private double hurtCooldown = 0.0;
     private boolean gameOverTriggered = false;
 
+    private final App app;
+    private final GameController gameController;
     private ScoreListener scoreListener;
     private final Comparator<GameEntity> comparator;
 
-    public Level(double width, double height) {
+    public Level(double width, double height, App app, GameController gameController) {
+        this.app = app;
+        this.gameController = gameController;
         this.width = width;
         this.height = height;
-        this.config = ConfigRepository.loadOrDefault();
+        this.config = new ConfigRepository().loadOrDefault();
         this.lives = config.getLives();
 
-        LevelMapData loadedMap;
+        LevelMapData loadedMap = new LevelMapData();
         try {
-            loadedMap = LevelMapData.loadFromFile(config.getLevelFile());
+            loadedMap.loadFromFile(config.getLevelFile());
         } catch (IOException e) {
             System.err.println("Nepodarilo sa načítať level súbor, používam záložný: " + e.getMessage());
-            loadedMap = new LevelMapData();
         }
         this.mapData = loadedMap;
 
@@ -168,6 +173,13 @@ public class Level {
             return;
         }
 
+        timeLeft = Math.max(0, timeLeft - delay);
+        gameController.updateTime((int) Math.ceil(timeLeft));
+        if (timeLeft <= 0) {
+            endGame();
+            return;
+        }
+
         if (hurtCooldown > 0) {
             hurtCooldown = Math.max(0, hurtCooldown - delay);
         }
@@ -175,10 +187,10 @@ public class Level {
         double speed = config.getRatSpeed() * delay;
 
         double dy = 0;
-        if (App.activeKeys.contains(KeyCode.W)) {
+        if (app.getActiveKeys().contains(KeyCode.W)) {
             dy -= speed;
         }
-        if (App.activeKeys.contains(KeyCode.S)) {
+        if (app.getActiveKeys().contains(KeyCode.S)) {
             dy += speed;
         }
         if (dy != 0) {
@@ -190,10 +202,10 @@ public class Level {
         }
 
         double dx = 0;
-        if (App.activeKeys.contains(KeyCode.A)) {
+        if (app.getActiveKeys().contains(KeyCode.A)) {
             dx -= speed;
         }
-        if (App.activeKeys.contains(KeyCode.D)) {
+        if (app.getActiveKeys().contains(KeyCode.D)) {
             dx += speed;
         }
         if (dx != 0) {
@@ -224,8 +236,10 @@ public class Level {
                     } else {
                         cheese.collision();
                     }
-                    SoundManager.playEffect("collect");
+                    app.getSoundManager().playEffect("collect");
                     score++;
+                    timeLeft += CHEESE_BONUS;
+                    gameController.updateTime((int) Math.ceil(timeLeft));
                     if (scoreListener != null) {
                         scoreListener.onScoreChange(score);
                     }
@@ -254,19 +268,23 @@ public class Level {
         for (Cat cat : cats) {
             cat.resetToSpawn();
         }
-        GameController.updateLives(lives, getMaxLives());
+        gameController.updateLives(lives, getMaxLives());
 
-        if (lives <= 0 && !gameOverTriggered) {
-            gameOverTriggered = true;
-            SoundManager.playEffect("gameOver");
-            SoundManager.stopMusic();
-            Platform.runLater(() -> {
-                App.activeKeys.clear();
-                App.showGameOver(score);
-            });
+        if (lives <= 0) {
+            endGame();
         } else {
-            SoundManager.playEffect("death");
+            app.getSoundManager().playEffect("death");
         }
+    }
+
+    private void endGame() {
+        gameOverTriggered = true;
+        app.getSoundManager().playEffect("gameOver");
+        app.getSoundManager().stopMusic();
+        Platform.runLater(() -> {
+            app.getActiveKeys().clear();
+            app.showGameOver(score);
+        });
     }
 
     private boolean hitsAnyWall() {

@@ -21,6 +21,8 @@ import java.util.List;
 
 public class HighscoreController {
 
+    private App app;
+
     @FXML
     private Label statusLabel;
 
@@ -34,6 +36,10 @@ public class HighscoreController {
     private TableColumn<Score, Integer> columnScore;
 
     private final ObservableList<Score> scores = FXCollections.observableArrayList();
+
+    public void setApp(App app) {
+        this.app = app;
+    }
 
     @FXML
     public void initialize() {
@@ -54,7 +60,7 @@ public class HighscoreController {
             return;
         }
         try {
-            List<Score> loaded = ScoreRepository.load();
+            List<Score> loaded = new ScoreRepository().load();
             loaded.sort(Comparator.comparingInt(Score::getScore).reversed());
             scores.addAll(loaded);
             scoreTable.sort();
@@ -73,7 +79,7 @@ public class HighscoreController {
 
         scores.remove(selected);
         try {
-            ScoreRepository.save(new ArrayList<>(scores));
+            new ScoreRepository().save(new ArrayList<>(scores));
             statusLabel.setText("Deleted " + selected.getNickName() + " (" + selected.getScore() + ").");
         } catch (ScoreException e) {
             statusLabel.setText("Save error: " + e.getMessage());
@@ -82,6 +88,6 @@ public class HighscoreController {
 
     @FXML
     private void onMenuClick() {
-        App.showMenu();
+        app.showMenu();
     }
 }

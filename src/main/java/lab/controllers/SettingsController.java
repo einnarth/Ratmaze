@@ -2,21 +2,18 @@ package lab.controllers;
 
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
-import javafx.fxml.FXMLLoader;
-import javafx.scene.Node;
-import javafx.scene.Parent;
-import javafx.scene.Scene;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
-import javafx.stage.Stage;
+import lab.App;
 import lab.config.ConfigRepository;
 import lab.config.GameConfig;
 
 import java.io.IOException;
-import java.net.URL;
 
 public class SettingsController {
+
+    private App app;
 
     @FXML
     private ComboBox<String> levelComboBox;
@@ -33,6 +30,10 @@ public class SettingsController {
     @FXML
     private Label statusLabel;
 
+    public void setApp(App app) {
+        this.app = app;
+    }
+
     @FXML
     void initialize() {
         levelComboBox.getItems().setAll(
@@ -41,7 +42,7 @@ public class SettingsController {
             "levels/level3.txt"
         );
 
-        GameConfig config = ConfigRepository.loadOrDefault();
+        GameConfig config = new ConfigRepository().loadOrDefault();
         if (!levelComboBox.getItems().contains(config.getLevelFile())) {
             levelComboBox.getItems().add(config.getLevelFile());
         }
@@ -89,7 +90,7 @@ public class SettingsController {
             }
 
             GameConfig updated = new GameConfig(levelFile, ratSpeed, catSpeed, lives);
-            ConfigRepository.save(updated);
+            new ConfigRepository().save(updated);
             statusLabel.setText("Saved to game.cfg");
         } catch (NumberFormatException e) {
             statusLabel.setText("Neplatné číslo v poli.");
@@ -100,20 +101,6 @@ public class SettingsController {
 
     @FXML
     void onBackClick(ActionEvent event) {
-        try {
-            URL fxmlUrl = lab.App.class.getResource("menu.fxml");
-            if (fxmlUrl == null) {
-                System.err.println("Nenašiel sa /lab/menu.fxml!");
-                statusLabel.setText("Nenašiel sa menu.fxml");
-                return;
-            }
-            Parent menuRoot = FXMLLoader.load(fxmlUrl);
-            Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
-            stage.setScene(new Scene(menuRoot, 800, 400));
-            stage.setTitle("Ratmaze - Menu");
-        } catch (Exception e) {
-            e.printStackTrace();
-            statusLabel.setText("Chyba pri návrate do menu: " + e.getMessage());
-        }
+        app.showMenu();
     }
 }

@@ -1,6 +1,5 @@
 package lab;
 
-import javafx.animation.AnimationTimer;
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
@@ -11,6 +10,9 @@ import javafx.stage.WindowEvent;
 import lab.audio.SoundManager;
 import lab.controllers.GameController;
 import lab.controllers.GameOverController;
+import lab.controllers.HighscoreController;
+import lab.controllers.MenuController;
+import lab.controllers.SettingsController;
 
 import java.net.URL;
 import java.util.HashSet;
@@ -19,7 +21,6 @@ import java.util.Set;
 /**
  * Class <b>App</b> - extends class Application and it is an entry point of the program
  *
- * @author Java I
  */
 public class App extends Application {
 
@@ -33,12 +34,17 @@ public class App extends Application {
         launch(args);
     }
 
-    public static Set<KeyCode> activeKeys = new HashSet<>();
-    private static Stage mainStage;
-    private static AnimationTimer timer;
+    private final Set<KeyCode> activeKeys = new HashSet<>();
+    private final SoundManager soundManager = new SoundManager();
+    private Stage mainStage;
+    private GameController gameController;
 
-    public static Stage getMainStage() {
-        return mainStage;
+    public Set<KeyCode> getActiveKeys() {
+        return activeKeys;
+    }
+
+    public SoundManager getSoundManager() {
+        return soundManager;
     }
 
     @Override
@@ -46,9 +52,8 @@ public class App extends Application {
         try {
             mainStage = primaryStage;
             mainStage.setResizable(false);
-            SoundManager.init();
+            soundManager.init();
             showMenu();
-            SoundManager.playMusic();
             mainStage.show();
             mainStage.setOnCloseRequest(this::exitProgram);
         } catch (Exception e) {
@@ -56,7 +61,7 @@ public class App extends Application {
         }
     }
 
-    private static void applyScene(Parent root, double width, double height, String title, boolean enableGameKeys) {
+    private void applyScene(Parent root, double width, double height, String title, boolean enableGameKeys) {
         Scene scene = new Scene(root, width, height);
         applyStylesheet(scene);
 
@@ -71,38 +76,42 @@ public class App extends Application {
         mainStage.setTitle(title);
     }
 
-    public static void showMenu() {
+    public void showMenu() {
         try {
             FXMLLoader loader = new FXMLLoader(App.class.getResource("menu.fxml"));
             Parent root = loader.load();
+            MenuController controller = loader.getController();
+            controller.setApp(this);
             applyScene(root, MENU_WIDTH, MENU_HEIGHT, "Ratmaze - Menu", false);
-            SoundManager.playMusic();
+            soundManager.playMusic();
         } catch (Exception e) {
             e.printStackTrace();
         }
     }
 
-    public static void startGame() {
+    public void startGame() {
         try {
             activeKeys.clear();
             FXMLLoader loader = new FXMLLoader(App.class.getResource("game.fxml"));
             Parent root = loader.load();
             applyScene(root, GAME_WIDTH, GAME_HEIGHT, "Ratmaze", true);
-            SoundManager.playMusic();
+            gameController = loader.getController();
+            gameController.setApp(this);
+            soundManager.playMusic();
         } catch (Exception e) {
             e.printStackTrace();
         }
     }
 
-    public static void showGameOver(int score) {
+    public void showGameOver(int score) {
+        stopGame();
         try {
             FXMLLoader loader = new FXMLLoader(App.class.getResource("gameOver.fxml"));
             Parent root = loader.load();
 
             GameOverController controller = loader.getController();
-            if (controller != null) {
-                controller.setFinalScore(score);
-            }
+            controller.setApp(this);
+            controller.setFinalScore(score);
 
             applyScene(root, MENU_WIDTH, MENU_HEIGHT, "Ratmaze - Game Over", false);
         } catch (Exception e) {
@@ -110,17 +119,31 @@ public class App extends Application {
         }
     }
 
-    public static void showHighscores() {
+    public void showHighscores() {
         try {
-            FXMLLoader loader = new FXMLLoader(App.class.getResource("highScores.fxml"));
+            FXMLLoader loader = new FXMLLoader(App.class.getResource("highscores.fxml"));
             Parent root = loader.load();
+            HighscoreController controller = loader.getController();
+            controller.setApp(this);
             applyScene(root, MENU_WIDTH, MENU_HEIGHT, "Ratmaze - High Scores", false);
         } catch (Exception e) {
             e.printStackTrace();
         }
     }
 
-    private static void applyStylesheet(Scene scene) {
+    public void showSettings() {
+        try {
+            FXMLLoader loader = new FXMLLoader(App.class.getResource("settings.fxml"));
+            Parent root = loader.load();
+            SettingsController controller = loader.getController();
+            controller.setApp(this);
+            applyScene(root, MENU_WIDTH, MENU_HEIGHT, "Ratmaze - Settings", false);
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
+
+    private void applyStylesheet(Scene scene) {
         URL cssUrl = App.class.getResource("/lab/application.css");
         if (cssUrl != null) {
             scene.getStylesheets().add(cssUrl.toExternalForm());
@@ -129,21 +152,19 @@ public class App extends Application {
 
     @Override
     public void stop() throws Exception {
-        if (timer != null) {
-            timer.stop();
-        }
-        GameController controller = GameController.getInstance();
-        if (controller != null) {
-            controller.stopGameLoop();
-        }
+        stopGame();
         super.stop();
     }
 
-    private void exitProgram(WindowEvent evt) {
-        GameController controller = GameController.getInstance();
-        if (controller != null) {
-            controller.stopGameLoop();
+    private void stopGame() {
+        if (gameController != null) {
+            gameController.stopGameLoop();
+            gameController = null;
         }
+    }
+
+    private void exitProgram(WindowEvent evt) {
+        stopGame();
         System.exit(0);
     }
 }

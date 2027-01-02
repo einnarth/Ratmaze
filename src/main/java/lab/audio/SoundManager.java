@@ -9,36 +9,33 @@ import java.util.HashMap;
 import java.util.Map;
 
 public class SoundManager {
-    private static final Map<String, Clip> EFFECTS = new HashMap<>();
-    private static Clip musicClip;
-    private static boolean muted = false;
+    private final Map<String, Clip> effects = new HashMap<>();
+    private Clip musicClip;
+    private boolean muted = false;
 
-    private static float musicVolume = 0.20f;   // cca o 80 % tichšie než plná hlasitosť
-    private static float effectsVolume = 1.00f; // plná hlasitosť efektov
+    private float musicVolume = 0.20f;   // cca o 80 % tichšie než plná hlasitosť
+    private float effectsVolume = 1.00f; // plná hlasitosť efektov
 
 
-    private SoundManager() {
-    }
-
-    public static void init() {
+    public void init() {
         loadEffect("collect", "/lab/collect.wav");
         loadEffect("death", "/lab/death.wav");
         loadEffect("gameOver", "/lab/gameOver.wav");
         applyEffectsVolume();
     }
 
-    public static void loadEffect(String key, String resourcePath) {
+    public void loadEffect(String key, String resourcePath) {
         Clip clip = loadClip(resourcePath);
         if (clip != null) {
-            EFFECTS.put(key, clip);
+            effects.put(key, clip);
         }
     }
 
-    public static void playEffect(String key) {
+    public void playEffect(String key) {
         if (muted || effectsVolume <= 0.0f) {
             return;
         }
-        Clip clip = EFFECTS.get(key);
+        Clip clip = effects.get(key);
         if (clip != null) {
             if (clip.isRunning()) {
                 clip.stop();
@@ -49,7 +46,7 @@ public class SoundManager {
         }
     }
 
-    public static void playMusic() {
+    public void playMusic() {
         if (musicClip == null) {
             musicClip = loadClip("/lab/music.wav");
         }
@@ -66,39 +63,39 @@ public class SoundManager {
         }
     }
 
-    public static void stopMusic() {
+    public void stopMusic() {
         if (musicClip != null && musicClip.isRunning()) {
             musicClip.stop();
         }
     }
 
-    public static void setMusicVolume(float volume) {
+    public void setMusicVolume(float volume) {
         musicVolume = clamp01(volume);
         if (musicClip != null) {
             applyClipVolume(musicClip, musicVolume);
         }
     }
 
-    public static float getMusicVolume() {
+    public float getMusicVolume() {
         return musicVolume;
     }
 
-    public static void setEffectsVolume(float volume) {
+    public void setEffectsVolume(float volume) {
         effectsVolume = clamp01(volume);
         applyEffectsVolume();
     }
 
-    public static float getEffectsVolume() {
+    public float getEffectsVolume() {
         return effectsVolume;
     }
 
-    public static void setMasterVolume(float volume) {
+    public void setMasterVolume(float volume) {
         float clamped = clamp01(volume);
         setMusicVolume(clamped);
         setEffectsVolume(clamped);
     }
 
-    public static void setMuted(boolean value) {
+    public void setMuted(boolean value) {
         muted = value;
         if (muted) {
             stopMusic();
@@ -107,17 +104,17 @@ public class SoundManager {
         }
     }
 
-    public static boolean isMuted() {
+    public boolean isMuted() {
         return muted;
     }
 
-    private static void applyEffectsVolume() {
-        for (Clip clip : EFFECTS.values()) {
+    private void applyEffectsVolume() {
+        for (Clip clip : effects.values()) {
             applyClipVolume(clip, effectsVolume);
         }
     }
 
-    private static void applyClipVolume(Clip clip, float linearVolume) {
+    private void applyClipVolume(Clip clip, float linearVolume) {
         if (clip == null || !clip.isControlSupported(FloatControl.Type.MASTER_GAIN)) {
             return;
         }
@@ -135,11 +132,11 @@ public class SoundManager {
         gainControl.setValue(Math.max(min, Math.min(max, dB)));
     }
 
-    private static float clamp01(float value) {
+    private float clamp01(float value) {
         return Math.max(0.0f, Math.min(1.0f, value));
     }
 
-    private static Clip loadClip(String resourcePath) {
+    private Clip loadClip(String resourcePath) {
         URL url = SoundManager.class.getResource(resourcePath);
         if (url == null) {
             System.err.println("Zvuk sa nenašiel: " + resourcePath);

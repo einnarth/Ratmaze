@@ -23,13 +23,13 @@ public class LevelMapData {
     private int rows = 1;
     private Point2D playerStart = new Point2D(32, 32);
 
-    public static LevelMapData loadFromFile(String filePath) throws IOException {
+    public void loadFromFile(String filePath) throws IOException {
         Path path = Path.of(filePath);
         if (!Files.exists(path)) {
             throw new IOException("Level file not found: " + path.toAbsolutePath());
         }
 
-        LevelMapData data = new LevelMapData();
+        LevelMapData data = this;
         int maxCols = 0;
         int row = 0;
 
@@ -75,7 +75,6 @@ public class LevelMapData {
 
         data.cols = Math.max(1, maxCols);
         data.rows = Math.max(1, row);
-        return data;
     }
 
     public double getMapWidth() {

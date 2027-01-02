@@ -17,6 +17,7 @@
             <children>
                 <Label fx:id="livesLabel" styleClass="hud-label" text="Lives: 0 out of 0" />
                 <Label fx:id="scoreLabel" styleClass="hud-label" text="Score: 0" />
+                <Label fx:id="timeLabel" styleClass="hud-label" text="Time : 05:00" />
                 <Region HBox.hgrow="ALWAYS" />
                 <Button fx:id="exitButton" mnemonicParsing="false" onAction="#onExitClick" styleClass="secondary-btn" text="Exit" />
             </children>

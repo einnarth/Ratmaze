@@ -11,7 +11,7 @@ import java.nio.file.Path;
 public class ConfigRepository {
     private static final Path CONFIG_PATH = Path.of("game.cfg");
 
-    public static void save(GameConfig config) throws IOException {
+    public void save(GameConfig config) throws IOException {
         try (BufferedWriter writer = new BufferedWriter(new FileWriter(CONFIG_PATH.toFile()))) {
             writer.write("levelFile=" + config.getLevelFile());
             writer.newLine();
@@ -24,7 +24,7 @@ public class ConfigRepository {
         }
     }
 
-    public static GameConfig loadOrDefault() {
+    public GameConfig loadOrDefault() {
         GameConfig config = new GameConfig();
         if (!Files.exists(CONFIG_PATH)) {
             return config;

@@ -11,7 +11,7 @@ import java.util.List;
 public class ScoreRepository {
     private static final String FILE_NAME = "high-score.csv";
 
-    public static void save(List<Score> scores) throws ScoreException {
+    public void save(List<Score> scores) throws ScoreException {
         try (BufferedWriter writer = new BufferedWriter(new FileWriter(FILE_NAME))) {
             for (Score score : scores) {
                 writer.write(String.format("%s,%d", score.getNickName(), score.getScore()));
@@ -22,7 +22,7 @@ public class ScoreRepository {
         }
     }
 
-    public static List<Score> load() throws ScoreException {
+    public List<Score> load() throws ScoreException {
         List<Score> result = new ArrayList<>();
         try (BufferedReader reader = new BufferedReader(new FileReader(FILE_NAME))) {
             int lineNumber = 1;

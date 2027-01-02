@@ -2,23 +2,18 @@ package lab.controllers;
 
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
-import javafx.fxml.FXMLLoader;
-import javafx.fxml.Initializable;
-import javafx.scene.Node;
-import javafx.scene.Parent;
-import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.layout.VBox;
-import javafx.stage.Stage;
 
-import java.io.IOException;
 import java.net.URL;
 import java.util.ResourceBundle;
 import lab.App;
 
 
 public class MenuController {
+
+    private App app;
 
     @FXML
     private ResourceBundle resources;
@@ -44,6 +39,10 @@ public class MenuController {
     @FXML
     private Button highscoreButton;
 
+    public void setApp(App app) {
+        this.app = app;
+    }
+
     @FXML
     void onExitClick(ActionEvent event) {
         System.exit(0);
@@ -51,29 +50,17 @@ public class MenuController {
 
     @FXML
     void onSettingsClick(ActionEvent event) {
-        try {
-            URL fxmlUrl = lab.App.class.getResource("settings.fxml");
-            if (fxmlUrl == null) {
-                System.err.println("Nenašiel sa súbor /lab/settings.fxml!");
-                return;
-            }
-            Parent root = FXMLLoader.load(fxmlUrl);
-            Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
-            stage.setScene(new Scene(root, 800, 400));
-        } catch (IOException e) {
-            e.printStackTrace();
-        }
+        app.showSettings();
     }
 
     @FXML
     private void onHighscoresClick() {
-        App.showHighscores();
+        app.showHighscores();
     }
-
 
     @FXML
     void onStartClick(ActionEvent event) {
-        lab.App.startGame();
+        app.startGame();
     }
 
     @FXML

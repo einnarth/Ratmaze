@@ -16,6 +16,8 @@ import java.util.List;
 
 public class GameOverController {
 
+    private App app;
+
     @FXML
     private Label finalScoreLabel;
 
@@ -26,6 +28,10 @@ public class GameOverController {
     private Label statusLabel;
 
     private int currentScore = 0;
+
+    public void setApp(App app) {
+        this.app = app;
+    }
 
     public void setFinalScore(int score) {
         this.currentScore = Math.max(0, score);
@@ -47,7 +53,7 @@ public class GameOverController {
 
         if (Files.exists(Path.of("high-score.csv"))) {
             try {
-                allScores.addAll(ScoreRepository.load());
+                allScores.addAll(new ScoreRepository().load());
             } catch (ScoreException e) {
                 statusLabel.setText("Load error (line " + e.getLine() + "): " + e.getMessage());
                 return;
@@ -58,7 +64,7 @@ public class GameOverController {
         allScores.sort(Comparator.comparingInt(Score::getScore).reversed());
 
         try {
-            ScoreRepository.save(allScores);
+            new ScoreRepository().save(allScores);
             nickNameField.clear();
             statusLabel.setText("Saved score for " + cleanNick + "!");
         } catch (ScoreException e) {
@@ -68,6 +74,6 @@ public class GameOverController {
 
     @FXML
     private void onMenuClick() {
-        App.showMenu();
+        app.showMenu();
     }
 }

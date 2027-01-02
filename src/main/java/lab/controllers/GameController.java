@@ -19,18 +19,17 @@ public class GameController {
     private Label scoreLabel;
 
     @FXML
+    private Label timeLabel;
+
+    @FXML
     private Canvas canvas;
 
-    private static GameController instance;
+    private App app;
     private DrawingThread timer;
     private Level level;
 
-    public GameController() {
-        instance = this;
-    }
-
-    @FXML
-    public void initialize() {
+    public void setApp(App app) {
+        this.app = app;
         if (canvas != null) {
             double canvasW = App.GAME_WIDTH;
             double canvasH = Math.max(200.0, App.GAME_HEIGHT - TOP_BAR_HEIGHT);
@@ -38,8 +37,8 @@ public class GameController {
             canvas.setWidth(canvasW);
             canvas.setHeight(canvasH);
 
-            level = new Level(canvasW, canvasH);
-            level.setScoreListener(GameController::updateScore);
+            level = new Level(canvasW, canvasH, app, this);
+            level.setScoreListener(this::updateScore);
 
             updateScore(level.getScore());
             updateLives(level.getLives(), level.getMaxLives());
@@ -55,34 +54,34 @@ public class GameController {
         }
     }
 
-    public static void updateScore(int score) {
-        if (instance != null && instance.scoreLabel != null) {
+    public void updateScore(int score) {
+        if (scoreLabel != null) {
             Platform.runLater(() ->
-                instance.scoreLabel.setText("Score: " + score)
+                scoreLabel.setText("Score: " + score)
             );
         }
     }
 
-    public static void updateLives(int lives, int maxLives) {
-        if (instance != null && instance.livesLabel != null) {
+    public void updateLives(int lives, int maxLives) {
+        if (livesLabel != null) {
             int safeLives = Math.max(0, lives);
             int safeMax = Math.max(1, maxLives);
             Platform.runLater(() ->
-                instance.livesLabel.setText("Lives: " + safeLives + " out of " + safeMax)
+                livesLabel.setText("Lives: " + safeLives + " out of " + safeMax)
             );
         }
+    }
+
+    public void updateTime(int seconds) {
+        timeLabel.setText(String.format("Time: %02d:%02d", seconds / 60, seconds % 60));
     }
 
     @FXML
     void onExitClick() {
         stopGameLoop();
-        App.activeKeys.clear();
+        app.getActiveKeys().clear();
         int finalScore = (level != null) ? level.getScore() : 0;
-        App.showGameOver(finalScore);
-    }
-
-    public static GameController getInstance() {
-        return instance;
+        app.showGameOver(finalScore);
     }
 
     public void stopGameLoop() {
